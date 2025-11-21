@@ -11,14 +11,14 @@ export default function Contact() {
     message: ""
   });
 
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     // Logique d'envoi du formulaire
     console.log("Formulaire envoyé:", formData);
@@ -82,9 +82,9 @@ export default function Contact() {
               { name: "Contact", href: "/contact" },
               { name: "Publications", href: "/publications" },
             ].map((link) => (
-              <Link 
-                key={link.name} 
-                href={link.href} 
+              <Link
+                key={link.name}
+                href={link.href}
                 className="text-gray-700 hover:text-blue-600 transition duration-300 font-medium"
               >
                 {link.name}
@@ -96,7 +96,7 @@ export default function Contact() {
 
       <div className="pt-20 pb-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           {/* Hero Section */}
           <div className="text-center mb-16">
             <h1 className="text-5xl font-bold text-blue-800 mb-6">Contact</h1>
@@ -106,11 +106,11 @@ export default function Contact() {
           </div>
 
           <div className="grid lg:grid-cols-2 gap-12">
-            
+
             {/* Informations de contact */}
             <div>
               <h2 className="text-3xl font-bold text-blue-800 mb-8">Restons en contact</h2>
-              
+
               {/* Méthodes de contact */}
               <div className="space-y-6 mb-8">
                 {contactMethods.map((method, index) => (
@@ -121,9 +121,9 @@ export default function Contact() {
                     <div>
                       <h3 className="font-semibold text-gray-800 text-lg">{method.title}</h3>
                       {method.link ? (
-                        <a 
-                          href={method.link} 
-                          target="_blank" 
+                        <a
+                          href={method.link}
+                          target="_blank"
                           rel="noopener noreferrer"
                           className="text-blue-600 hover:text-blue-700 font-medium block mb-1"
                         >
@@ -279,7 +279,7 @@ export default function Contact() {
           <div className="mt-16 bg-gradient-to-br from-green-500 to-emerald-500 rounded-2xl p-8 text-white text-center">
             <h2 className="text-2xl font-bold mb-4">Prêt à collaborer ?</h2>
             <p className="mb-6 opacity-90 max-w-2xl mx-auto">
-              Que ce soit pour un projet de recherche, une consultation technique ou une présentation, 
+              Que ce soit pour un projet de recherche, une consultation technique ou une présentation,
               discutons de la manière dont nous pouvons travailler ensemble pour relever les défis de l'eau.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -317,7 +317,7 @@ export default function Contact() {
                   { name: "Contact", href: "/contact" },
                   { name: "Publications", href: "/publications" },
                 ].map((link) => (
-                  <Link 
+                  <Link
                     key={link.name}
                     href={link.href}
                     className="block text-blue-200 hover:text-white transition duration-300"

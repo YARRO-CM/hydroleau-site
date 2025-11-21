@@ -165,7 +165,7 @@ export default function Projects() {
     }
   ];
 
-  const getStatusColor = (status) => {
+  const getStatusColor = (status: string) => {
     switch (status) {
       case "Terminé": return "bg-green-100 text-green-800 border-green-200";
       case "En cours": return "bg-blue-100 text-blue-800 border-blue-200";
@@ -174,7 +174,7 @@ export default function Projects() {
     }
   };
 
-  const getCategoryColor = (category) => {
+  const getCategoryColor = (category: string) => {
     switch (category) {
       case "Hydrologie & Démographie": return "bg-cyan-100 text-cyan-800";
       case "Hydraulique Agricole": return "bg-green-100 text-green-800";
@@ -204,9 +204,9 @@ export default function Projects() {
               { name: "Contact", href: "/contact" },
               { name: "Publications", href: "/publications" },
             ].map((link) => (
-              <Link 
-                key={link.name} 
-                href={link.href} 
+              <Link
+                key={link.name}
+                href={link.href}
                 className="text-gray-700 hover:text-blue-600 transition duration-300 font-medium"
               >
                 {link.name}
@@ -218,12 +218,12 @@ export default function Projects() {
 
       <div className="pt-20 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           {/* Hero Section */}
           <div className="text-center mb-16">
             <h1 className="text-5xl font-bold text-blue-800 mb-6">Nos Projets</h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Découvrez nos réalisations et projets innovants dans le domaine de l'hydraulique, 
+              Découvrez nos réalisations et projets innovants dans le domaine de l'hydraulique,
               de l'hydrologie et du génie rural au Maroc
             </p>
           </div>
@@ -242,8 +242,8 @@ export default function Projects() {
           {/* Grille des projets */}
           <div className="grid lg:grid-cols-2 gap-8 mb-16">
             {projects.map((project) => (
-              <div 
-                key={project.id} 
+              <div
+                key={project.id}
                 className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden group"
               >
                 {/* En-tête du projet */}
@@ -254,7 +254,7 @@ export default function Projects() {
                       <p className="text-sm opacity-90">{project.category}</p>
                     </div>
                   </div>
-                  
+
                   {/* Badges */}
                   <div className="absolute top-4 left-4 flex flex-wrap gap-2">
                     <span className={`${getStatusColor(project.status)} px-3 py-1 rounded-full text-sm font-medium border`}>
@@ -271,7 +271,7 @@ export default function Projects() {
                   <h3 className="text-xl font-bold text-gray-800 mb-3 group-hover:text-blue-700 transition duration-300">
                     {project.title}
                   </h3>
-                  
+
                   <p className="text-gray-600 mb-4 leading-relaxed">
                     {project.description}
                   </p>
@@ -307,7 +307,7 @@ export default function Projects() {
                       <h4 className="font-semibold text-gray-700 mb-2">Caractéristiques :</h4>
                       <div className="flex flex-wrap gap-2">
                         {project.features.map((feature, index) => (
-                          <span 
+                          <span
                             key={index}
                             className="bg-cyan-50 text-cyan-700 px-3 py-1 rounded-full text-xs font-medium"
                           >
@@ -323,7 +323,7 @@ export default function Projects() {
                     <h4 className="font-semibold text-gray-700 mb-2">Technologies :</h4>
                     <div className="flex flex-wrap gap-2">
                       {project.technologies.map((tech, index) => (
-                        <span 
+                        <span
                           key={index}
                           className="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs font-medium"
                         >
@@ -350,7 +350,7 @@ export default function Projects() {
               Contactez-moi pour discuter de projets de recherche, partenariats ou opportunités de collaboration
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link 
+              <Link
                 href="/contact"
                 className="bg-white text-blue-600 px-6 py-3 rounded-xl font-semibold hover:bg-gray-100 transition duration-300"
               >
@@ -387,7 +387,7 @@ export default function Projects() {
                   { name: "Contact", href: "/contact" },
                   { name: "Publications", href: "/publications" },
                 ].map((link) => (
-                  <Link 
+                  <Link
                     key={link.name}
                     href={link.href}
                     className="block text-blue-200 hover:text-white transition duration-300"

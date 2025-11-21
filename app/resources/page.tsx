@@ -123,11 +123,11 @@ export default function Resources() {
     { id: "modeles", name: "Modèles 3D", count: resources.filter(r => r.category === "modeles").length, icon: "🎯" }
   ];
 
-  const filteredResources = activeCategory === "tous" 
-    ? resources 
+  const filteredResources = activeCategory === "tous"
+    ? resources
     : resources.filter(resource => resource.category === activeCategory);
 
-  const getFileIcon = (type) => {
+  const getFileIcon = (type: string) => {
     switch (type) {
       case "PDF": return "📄";
       case "XLSX": return "📊";
@@ -137,7 +137,7 @@ export default function Resources() {
     }
   };
 
-  const getLevelColor = (level) => {
+  const getLevelColor = (level: string) => {
     switch (level) {
       case "Débutant": return "bg-green-100 text-green-800";
       case "Intermédiaire": return "bg-blue-100 text-blue-800";
@@ -149,7 +149,7 @@ export default function Resources() {
     }
   };
 
-  const formatDownloadCount = (count) => {
+  const formatDownloadCount = (count: number) => {
     if (count >= 1000) return `${(count / 1000).toFixed(1)}k`;
     return count.toString();
   };
@@ -172,9 +172,9 @@ export default function Resources() {
               { name: "Contact", href: "/contact" },
               { name: "Publications", href: "/publications" },
             ].map((link) => (
-              <Link 
-                key={link.name} 
-                href={link.href} 
+              <Link
+                key={link.name}
+                href={link.href}
                 className="text-gray-700 hover:text-blue-600 transition duration-300 font-medium"
               >
                 {link.name}
@@ -186,7 +186,7 @@ export default function Resources() {
 
       <div className="pt-20 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           {/* Hero Section */}
           <div className="text-center mb-16">
             <h1 className="text-5xl font-bold text-blue-800 mb-6">Ressources Techniques</h1>
@@ -229,18 +229,16 @@ export default function Resources() {
                 <button
                   key={category.id}
                   onClick={() => setActiveCategory(category.id)}
-                  className={`flex items-center gap-3 px-6 py-4 rounded-xl shadow-md hover:shadow-lg transition duration-300 border ${
-                    activeCategory === category.id
-                      ? "bg-blue-600 text-white border-blue-600"
-                      : "bg-white text-gray-700 border-gray-200 hover:border-blue-300"
-                  }`}
+                  className={`flex items-center gap-3 px-6 py-4 rounded-xl shadow-md hover:shadow-lg transition duration-300 border ${activeCategory === category.id
+                    ? "bg-blue-600 text-white border-blue-600"
+                    : "bg-white text-gray-700 border-gray-200 hover:border-blue-300"
+                    }`}
                 >
                   <span className="text-xl">{category.icon}</span>
                   <div className="text-left">
                     <div className="font-semibold">{category.name}</div>
-                    <div className={`text-sm ${
-                      activeCategory === category.id ? "text-blue-100" : "text-gray-500"
-                    }`}>
+                    <div className={`text-sm ${activeCategory === category.id ? "text-blue-100" : "text-gray-500"
+                      }`}>
                       {category.count} ressource{category.count > 1 ? 's' : ''}
                     </div>
                   </div>
@@ -252,8 +250,8 @@ export default function Resources() {
           {/* Grille des ressources */}
           <div className="grid lg:grid-cols-2 gap-8 mb-16">
             {filteredResources.map((resource) => (
-              <div 
-                key={resource.id} 
+              <div
+                key={resource.id}
                 className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden group"
               >
                 <div className="p-6">
@@ -277,7 +275,7 @@ export default function Resources() {
                   <h3 className="text-xl font-bold text-gray-800 mb-3 group-hover:text-blue-700 transition duration-300">
                     {resource.title}
                   </h3>
-                  
+
                   <p className="text-gray-600 mb-4 leading-relaxed">
                     {resource.description}
                   </p>
@@ -299,7 +297,7 @@ export default function Resources() {
                   {/* Tags */}
                   <div className="flex flex-wrap gap-2 mb-6">
                     {resource.tags.map((tag, index) => (
-                      <span 
+                      <span
                         key={index}
                         className="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-xs font-medium"
                       >
@@ -330,8 +328,8 @@ export default function Resources() {
               Soyez informé des nouvelles ressources ajoutées à la bibliothèque. Guides techniques, études récentes et outils pratiques.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-              <input 
-                type="email" 
+              <input
+                type="email"
                 placeholder="Votre adresse email"
                 className="flex-1 px-4 py-3 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-300"
               />
@@ -378,7 +376,7 @@ export default function Resources() {
                   { name: "Contact", href: "/contact" },
                   { name: "Publications", href: "/publications" },
                 ].map((link) => (
-                  <Link 
+                  <Link
                     key={link.name}
                     href={link.href}
                     className="block text-blue-200 hover:text-white transition duration-300"

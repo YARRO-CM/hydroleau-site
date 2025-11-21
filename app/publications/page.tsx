@@ -67,7 +67,7 @@ export default function Publications() {
     { name: "Environnement", count: publications.filter(p => p.category === "Environnement").length, color: "emerald" }
   ];
 
-  const getCategoryColor = (category) => {
+  const getCategoryColor = (category: string) => {
     switch (category) {
       case "Hydrologie": return "bg-cyan-100 text-cyan-800";
       case "Assainissement": return "bg-green-100 text-green-800";
@@ -96,9 +96,9 @@ export default function Publications() {
               { name: "Contact", href: "/contact" },
               { name: "Publications", href: "/publications" },
             ].map((link) => (
-              <Link 
-                key={link.name} 
-                href={link.href} 
+              <Link
+                key={link.name}
+                href={link.href}
                 className="text-gray-700 hover:text-blue-600 transition duration-300 font-medium"
               >
                 {link.name}
@@ -110,7 +110,7 @@ export default function Publications() {
 
       <div className="pt-20 pb-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           {/* Hero Section */}
           <div className="text-center mb-16">
             <h1 className="text-5xl font-bold text-blue-800 mb-6">Publications</h1>
@@ -140,12 +140,12 @@ export default function Publications() {
           {/* Liste des publications */}
           <div className="space-y-8">
             {publications.map((publication) => (
-              <article 
-                key={publication.id} 
+              <article
+                key={publication.id}
                 className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition duration-300 p-8 group cursor-pointer"
               >
                 <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
-                  
+
                   {/* Contenu principal */}
                   <div className="flex-1">
                     {/* En-tête avec catégorie et temps de lecture */}
@@ -172,7 +172,7 @@ export default function Publications() {
                     {/* Tags */}
                     <div className="flex flex-wrap gap-2 mb-4">
                       {publication.tags.map((tag, index) => (
-                        <span 
+                        <span
                           key={index}
                           className="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-xs font-medium"
                         >
@@ -212,8 +212,8 @@ export default function Publications() {
                 Recevez nos nouvelles publications directement dans votre boîte mail
               </p>
               <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-                <input 
-                  type="email" 
+                <input
+                  type="email"
                   placeholder="Votre adresse email"
                   className="flex-1 px-4 py-3 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-300"
                 />
@@ -274,7 +274,7 @@ export default function Publications() {
                   { name: "Contact", href: "/contact" },
                   { name: "Publications", href: "/publications" },
                 ].map((link) => (
-                  <Link 
+                  <Link
                     key={link.name}
                     href={link.href}
                     className="block text-blue-200 hover:text-white transition duration-300"
