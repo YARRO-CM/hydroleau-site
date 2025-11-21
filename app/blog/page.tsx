@@ -108,7 +108,7 @@ export default function Blog() {
   const featuredArticle = articles.find(article => article.featured);
   const regularArticles = articles.filter(article => !article.featured);
 
-  const getCategoryColor = (category) => {
+  const getCategoryColor = (category: string) => {
     switch (category) {
       case "Innovation Technologique": return "bg-purple-100 text-purple-800";
       case "Génie Rural": return "bg-green-100 text-green-800";
@@ -140,9 +140,9 @@ export default function Blog() {
               { name: "Contact", href: "/contact" },
               { name: "Publications", href: "/publications" },
             ].map((link) => (
-              <Link 
-                key={link.name} 
-                href={link.href} 
+              <Link
+                key={link.name}
+                href={link.href}
                 className="text-gray-700 hover:text-blue-600 transition duration-300 font-medium"
               >
                 {link.name}
@@ -154,7 +154,7 @@ export default function Blog() {
 
       <div className="pt-20 pb-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           {/* Hero Section */}
           <div className="text-center mb-16">
             <h1 className="text-5xl font-bold text-blue-800 mb-6">Blog Hydroleau</h1>
@@ -178,18 +178,18 @@ export default function Blog() {
                         Article à la une
                       </span>
                     </div>
-                    
+
                     <h2 className="text-3xl font-bold text-gray-800 mb-4 group-hover:text-blue-700 transition duration-300">
                       {featuredArticle.title}
                     </h2>
-                    
+
                     <p className="text-gray-600 mb-6 text-lg leading-relaxed">
                       {featuredArticle.excerpt}
                     </p>
 
                     <div className="flex flex-wrap gap-2 mb-6">
                       {featuredArticle.tags.map((tag, index) => (
-                        <span 
+                        <span
                           key={index}
                           className="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-xs font-medium"
                         >
@@ -213,7 +213,7 @@ export default function Blog() {
                       </button>
                     </div>
                   </div>
-                  
+
                   <div className="md:w-1/3 bg-gradient-to-br from-blue-400 to-cyan-400 flex items-center justify-center p-8">
                     <div className="text-white text-center">
                       <div className="text-5xl mb-4">🚀</div>
@@ -247,8 +247,8 @@ export default function Blog() {
           {/* Grille des articles */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
             {regularArticles.map((article) => (
-              <article 
-                key={article.id} 
+              <article
+                key={article.id}
                 className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden group cursor-pointer"
               >
                 {/* Illustration */}
@@ -281,7 +281,7 @@ export default function Blog() {
 
                   <div className="flex flex-wrap gap-1 mb-4">
                     {article.tags.slice(0, 2).map((tag, index) => (
-                      <span 
+                      <span
                         key={index}
                         className="bg-gray-100 text-gray-700 px-2 py-1 rounded-full text-xs"
                       >
@@ -314,8 +314,8 @@ export default function Blog() {
               Abonnez-vous à la newsletter Hydroleau pour recevoir nos derniers articles de vulgarisation scientifique directement dans votre boîte mail
             </p>
             <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-              <input 
-                type="email" 
+              <input
+                type="email"
                 placeholder="Votre adresse email"
                 className="flex-1 px-4 py-3 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-300"
               />
@@ -350,7 +350,7 @@ export default function Blog() {
                   { name: "Contact", href: "/contact" },
                   { name: "Publications", href: "/publications" },
                 ].map((link) => (
-                  <Link 
+                  <Link
                     key={link.name}
                     href={link.href}
                     className="block text-blue-200 hover:text-white transition duration-300"
